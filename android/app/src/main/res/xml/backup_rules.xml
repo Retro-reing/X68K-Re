@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="sharedpref" path="x68kre_clean_prefs.xml" />
+    <include domain="external" path="roms/" />
+    <include domain="external" path="snapshots/" />
+</full-backup-content>

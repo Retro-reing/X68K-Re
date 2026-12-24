@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="x68kre_clean_prefs.xml" />
+        <include domain="external" path="roms/" />
+        <include domain="external" path="snapshots/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="x68kre_clean_prefs.xml" />
+        <include domain="external" path="roms/" />
+        <include domain="external" path="snapshots/" />
+    </device-transfer>
+</data-extraction-rules>

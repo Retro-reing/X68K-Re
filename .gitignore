@@ -1,0 +1,88 @@
+# Android / Gradle build artifacts
+local.properties
+.gradle/
+.kotlin/
+.cxx/
+build/
+**/build/
+app/build/
+captures/
+.externalNativeBuild/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Signing keys & credentials (NEVER commit!)
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+google-services.json
+
+# Built packages
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# User ROMs, BIOS, disk images, saves, and runtime cache
+*.dat
+*.DAT
+*.rom
+*.ROM
+*.bin
+*.BIN
+*.dim
+*.DIM
+*.xdf
+*.XDF
+*.d88
+*.D88
+*.88d
+*.88D
+*.dup
+*.DUP
+*.hdm
+*.HDM
+*.2hd
+*.2HD
+*.img
+*.IMG
+*.hdf
+*.HDF
+*.hds
+*.HDS
+*.iso
+*.ISO
+*.cue
+*.CUE
+*.ccd
+*.CCD
+*.mds
+*.MDS
+*.chd
+*.CHD
+*.pxs
+*.PXS
+*.wav
+*.WAV
+x68k_bizud_cgrom_v1.bin
+x68kre_clean_paths.json
+
+# Keep bundled SIL OFL 1.1 bitmap overlay asset
+!android/app/src/main/assets/fonts/x68k_bizud_cgrom.zbin
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

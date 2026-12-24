@@ -1,0 +1,159 @@
+===============================================================================
+X68K | Re (Clean Dedicated Fork) — THIRD_PARTY_NOTICES
+===============================================================================
+Copyright (c) 2026 Retro-reing <retro@nextwired.com>
+
+This build is constructed exclusively from permissive-licensed components
+(BSD-3-Clause, MIT, zlib, CC0-1.0, Xiph BSD, Public Domain, Apache 2.0, and
+SIL Open Font License 1.1).
+No GPL, LGPL, or non-commercial-only source code (e.g., FMGen, C68K, residfp,
+Nuked-SC55, mt32emu) is included or linked.
+
+For dual-licensed zstd sources, the BSD-3-Clause license option is elected.
+
+NOTE: X68000 IPL ROM, CGROM, font ROM, and disk images are NOT bundled.
+Users must supply their own lawfully obtained ROM and media images via SAF.
+
+-------------------------------------------------------------------------------
+1. Original Android Frontend, Shaders, Audio & Headless OSD
+-------------------------------------------------------------------------------
+Components:
+  - android/app/src/main/java/com/x68kre/clean/*
+  - android/app/src/main/cpp/{AndroidCore,AndroidOsd,AndroidMameStubs,
+      AndroidDraw,AndroidSound,GLRenderer,Shaders,VideoThreadPool,jni_bridge}.*
+Copyright (c) 2026 Retro-reing <retro@nextwired.com>
+Dual-screen UI, OpenGL ES 3.0 shaders, lock-free AAudio output with DRC / DC
+blocker, Audio-Driven Pacing, JNI bridge, state-save container (X68KST01),
+artwork/icons, and custom headless POSIX/Android OSD.
+
+-------------------------------------------------------------------------------
+2. Sharp X68000 Driver, Core Framework, Devices & Floppy Formats (BSD-3-Clause)
+-------------------------------------------------------------------------------
+Derived from upstream commit: b1fda75a00f4442c8033a2c747623abf14cd286b
+License: BSD-3-Clause
+Selected components compiled directly into libx68kreclean.so (no build-time
+patch scripts; modified directly for the clean X68000 dedicated fork):
+  - src/mame/sharp/x68k*.cpp (X68000 driver, CRTC, HDC, KBD, Mouse, Video;
+      x68ksupr/x68kxvi/x68030 variants removed)
+  - src/emu/* (core emulation framework; http.cpp/asio and audio_effects/*
+      excluded; JPEG decoding stubbed out in rendutil.cpp)
+  - src/osd/* (core interface & POSIX file modules; osdlib_unix.cpp/SDL excluded)
+  - src/lib/util/* (utility library; HTTP/WS/AES files excluded; CHD/CD-ROM
+      support retained)
+  - src/lib/formats/* (permissive X68000 floppy formats: dim_dsk, xdf_dsk
+      [.xdf/.hdm/.2hd/.dup/.img], d88_dsk [.d77/.d88/.88d/.1dd], upd765_dsk,
+      flopimg, flopimg_legacy, fs_unformatted, fsmgr, fsblk, fsblk_vec, fsmeta,
+      imageutl)
+      [EXCLUDED unused/GPL/LGPL formats: mfm_hd, rpk, rx50_dsk, ti99_dsk, vt_cas,
+      zx81_p, 86f_dsk, cqm_dsk, dfi_dsk, dsk_dsk, hxchfe_dsk, hxcmfm_dsk,
+      imd_dsk, ipf_dsk, mfi_dsk, td0_dsk, cassimg, aiffile, flacfile, wavfile,
+      wd177x_dsk, pc_dsk]
+  - src/devices/cpu/m68000/* (MC68000 Musashi core only: m68000musashi,
+      m68kcommon, m68kcpu, m68kops — MC68030/FPU/disassembler removed —
+      BSD-3-Clause)
+  - src/devices/sound/{ymopm,okim6258,flt_vol,drivesound,samples,cdda}.cpp
+  - src/devices/machine/{hd63450,mc68901,z80scc,upd765,fdc_pll,rp5c15,i8255,
+      nvram,ram,input_merger,mb87030,nscsi_bus,nscsi_hle,z80daisy,keyboard,
+      steppers}.cpp
+      [EXCLUDED: ym3802, dp8390, 6821pia, 6840ptm, ins8250, micomxe1a]
+  - src/devices/imagedev/{floppy,harddriv,cdromimg}.cpp
+      [EXCLUDED: midiin, midiout, bitbngr, printer]
+  - src/devices/bus/x68k/{x68kexp,x68k_scsiext}.cpp (MIDI/Neptune-X excluded),
+      bus/nscsi/{hd,cd}.cpp,
+      bus/msx/ctrl/{ctrl,joystick,mouse,towns6b,townspad}.cpp (sgadapt & unused
+      adapters excluded),
+      bus/rs232/rs232.cpp (trimmed to minimal interface)
+
+BSD-3-Clause Summary:
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are met:
+  1. Redistributions of source code must retain the copyright notice, this
+     list of conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the copyright notice, this
+     list of conditions and the following disclaimer in the documentation
+     and/or other materials provided with the distribution.
+  3. Neither the name of the copyright holder nor the names of its contributors
+     may be used to endorse or promote products derived from this software
+     without specific prior written permission.
+  (See individual source file headers for full author copyright notices.)
+
+Layout definition:
+  - src/mame/layout/x68000.lay -> gen/mame/x68000.lh
+  License: CC0-1.0 Universal (Public Domain Dedication)
+
+-------------------------------------------------------------------------------
+3. ymfm — Yamaha FM Sound Core (OPM / YM2151, BSD-3-Clause)
+-------------------------------------------------------------------------------
+Copyright (c) 2021 Aaron Giles
+License: BSD-3-Clause (3rdparty/ymfm/src/ymfm_opm.cpp)
+
+-------------------------------------------------------------------------------
+4. zlib (zlib License)
+-------------------------------------------------------------------------------
+Copyright (C) 1995-2024 Jean-loup Gailly and Mark Adler
+License: zlib License (3rdparty/zlib/)
+
+-------------------------------------------------------------------------------
+5. Expat XML Parser (MIT License)
+-------------------------------------------------------------------------------
+Copyright (c) 1997-2024 Expat maintainers
+License: MIT (3rdparty/expat/)
+
+-------------------------------------------------------------------------------
+6. utf8proc (MIT License)
+-------------------------------------------------------------------------------
+Copyright (c) 2014-2021 by Julia Computing Inc., Steven G. Johnson, et al.
+License: MIT (3rdparty/utf8proc/)
+
+-------------------------------------------------------------------------------
+7. pugixml (MIT License)
+-------------------------------------------------------------------------------
+Copyright (c) 2006-2024 Arseny Kapoulkine
+License: MIT (3rdparty/pugixml/)
+
+-------------------------------------------------------------------------------
+8. RapidJSON (MIT License)
+-------------------------------------------------------------------------------
+Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
+License: MIT (3rdparty/rapidjson/)
+
+-------------------------------------------------------------------------------
+9. NanoSVG (zlib License)
+-------------------------------------------------------------------------------
+Copyright (c) 2013-2014 Mikko Mononen
+License: zlib License (3rdparty/nanosvg/)
+
+-------------------------------------------------------------------------------
+10. LZMA SDK / 7-Zip C Sources (Public Domain)
+-------------------------------------------------------------------------------
+Author: Igor Pavlov
+License: Public Domain (3rdparty/lzma/C/)
+
+-------------------------------------------------------------------------------
+11. libFLAC (Xiph BSD-3-Clause License, Ogg disabled)
+-------------------------------------------------------------------------------
+Copyright (C) 2000-2009 Josh Coalson; Copyright (C) 2011-2024 Xiph.Org Foundation
+License: BSD-3-Clause (Xiph variant, 3rdparty/flac/src/libFLAC/)
+Compiled with FLAC__HAS_OGG=0 and OGG_FOUND=0 (no Ogg/CLI flac binary).
+
+-------------------------------------------------------------------------------
+12. Zstandard / zstd (BSD-3-Clause Elected)
+-------------------------------------------------------------------------------
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+Dual-licensed under BSD-3-Clause OR GPLv2.
+THIS PROJECT ELECTS THE BSD-3-Clause LICENSE OPTION (3rdparty/zstd/lib/).
+
+-------------------------------------------------------------------------------
+13. AndroidX Libraries (Apache License 2.0)
+-------------------------------------------------------------------------------
+Copyright (c) The Android Open Source Project
+License: Apache License 2.0
+
+-------------------------------------------------------------------------------
+14. BIZ UDGothic Font (SIL Open Font License 1.1)
+-------------------------------------------------------------------------------
+Copyright (c) 2021, Morisawa Inc. (BIZ UDGothic)
+License: SIL Open Font License 1.1 (assets/fonts/BIZUDGothic_OFL.txt)
+Bitmap glyphs pre-rendered into assets/fonts/x68k_bizud_cgrom.zbin for optional
+live CGROM system font overlay. Original X68000 box-drawing glyphs (JIS Ku 8)
+and unmapped areas remain sourced from the user's own CGROM.

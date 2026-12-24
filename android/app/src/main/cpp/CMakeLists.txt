@@ -1,0 +1,564 @@
+﻿# Copyright (c) 2026 Retro-reing <retro@nextwired.com>
+# Clean permissive-only X68000 Android ARM64 build (BSD-3-Clause / MIT / zlib / PD only)
+cmake_minimum_required(VERSION 3.22.1)
+project(x68kreclean LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_C_STANDARD 11)
+
+get_filename_component(MAME_CORE "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../mame-core" ABSOLUTE)
+if(NOT EXISTS "${MAME_CORE}/src/mame/sharp/x68k.cpp")
+    message(FATAL_ERROR "mame-core not found at ${MAME_CORE}")
+endif()
+
+set(MAME_COMMON_DEFS
+    NDEBUG
+    LSB_FIRST
+    PTR64=1
+    CRLF=2
+    NOMINMAX
+    MAME_NOASM
+    ZLIB_CONST
+    XML_STATIC
+    UTF8PROC_STATIC
+    ZSTD_DISABLE_ASM
+    XXH_NAMESPACE=ZSTD_
+    DEBUGLEVEL=0
+    YMFM_MAME
+    SOUND_DISABLE_THREADING
+    FLAC__HAS_OGG=0
+    OGG_FOUND=0
+    FLAC__NO_DLL
+    ENABLE_64_BIT_WORDS=1
+    HAVE_CONFIG_H
+    HAVE_LROUND=1
+    HAVE_INTTYPES_H
+    HAVE_STDBOOL_H
+    HAVE_STDINT_H
+    HAVE_STDIO_H
+    HAVE_STDLIB_H
+    HAVE_STRING_H
+    _FILE_OFFSET_BITS=64
+    Z7_PPMD_SUPPORT
+    Z7_ST
+    HAVE_MEMMOVE
+    XML_CONTEXT_BYTES=1024
+    XML_DTD
+    XML_GE=1
+    XML_NS
+    BYTEORDER=1234
+    XML_DEV_URANDOM
+    PACKAGE="expat"
+    PACKAGE_NAME="expat"
+    PACKAGE_STRING="expat"
+    PACKAGE_VERSION="2.8"
+    PACKAGE_TARNAME="expat"
+    PACKAGE_BUGREPORT=""
+    PACKAGE_URL=""
+    STDC_HEADERS
+    VERSION="2.8"
+    ANDROID
+    __STDC_LIMIT_MACROS
+    __STDC_FORMAT_MACROS
+    __STDC_CONSTANT_MACROS
+)
+
+set(MAME_COMMON_INCS
+    "${MAME_CORE}/gen/emu"
+    "${MAME_CORE}/gen/emu/layout"
+    "${MAME_CORE}/gen/mame"
+    "${MAME_CORE}/src/emu"
+    "${MAME_CORE}/src/osd"
+    "${MAME_CORE}/src/lib"
+    "${MAME_CORE}/src/lib/util"
+    "${MAME_CORE}/src/devices"
+    "${MAME_CORE}/src/mame"
+    "${MAME_CORE}/3rdparty"
+    "${MAME_CORE}/3rdparty/zlib"
+    "${MAME_CORE}/3rdparty/expat/lib"
+    "${MAME_CORE}/3rdparty/utf8proc"
+    "${MAME_CORE}/3rdparty/pugixml/src"
+    "${MAME_CORE}/3rdparty/rapidjson/include"
+    "${MAME_CORE}/3rdparty/nanosvg/src"
+    "${MAME_CORE}/3rdparty/lzma/C"
+    "${MAME_CORE}/3rdparty/zstd/lib"
+    "${MAME_CORE}/3rdparty/zstd/lib/common"
+    "${MAME_CORE}/3rdparty/flac/include"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/include"
+    "${MAME_CORE}/3rdparty/ymfm/src"
+)
+
+set(MAME_WARN_FLAGS
+    -Wno-unused-variable
+    -Wno-unused-parameter
+    -Wno-unused-function
+    -Wno-unused-but-set-variable
+    -Wno-sign-compare
+    -Wno-missing-field-initializers
+    -Wno-deprecated-declarations
+    -Wno-deprecated-copy
+    -Wno-deprecated-builtins
+    -Wno-unknown-pragmas
+    -Wno-switch
+    -Wno-shift-negative-value
+    -Wno-narrowing
+    -Wno-tautological-compare
+    -Wno-implicit-fallthrough
+    -Wno-array-bounds
+    -Wno-inconsistent-missing-override
+    -Wno-overloaded-virtual
+    -Wno-unqualified-std-cast-call
+    -Wno-nan-infinity-disabled
+    -Wno-macro-redefined
+    -Wno-ignored-reference-qualifiers
+    -fexceptions
+    -fvisibility=hidden
+    -fvisibility-inlines-hidden
+    -ffunction-sections
+    -fdata-sections
+    -fno-strict-aliasing
+    -fsigned-char
+)
+
+# 1. Third-party permissive C/C++ libraries
+set(EXPAT_SRCS
+    "${MAME_CORE}/3rdparty/expat/lib/random_dev_urandom.c"
+    "${MAME_CORE}/3rdparty/expat/lib/xmlparse.c"
+    "${MAME_CORE}/3rdparty/expat/lib/xmlrole.c"
+    "${MAME_CORE}/3rdparty/expat/lib/xmltok.c"
+)
+set(ZLIB_SRCS
+    "${MAME_CORE}/3rdparty/zlib/adler32.c"
+    "${MAME_CORE}/3rdparty/zlib/compress.c"
+    "${MAME_CORE}/3rdparty/zlib/crc32.c"
+    "${MAME_CORE}/3rdparty/zlib/deflate.c"
+    "${MAME_CORE}/3rdparty/zlib/infback.c"
+    "${MAME_CORE}/3rdparty/zlib/inffast.c"
+    "${MAME_CORE}/3rdparty/zlib/inflate.c"
+    "${MAME_CORE}/3rdparty/zlib/inftrees.c"
+    "${MAME_CORE}/3rdparty/zlib/trees.c"
+    "${MAME_CORE}/3rdparty/zlib/uncompr.c"
+    "${MAME_CORE}/3rdparty/zlib/zutil.c"
+)
+set(ZSTD_SRCS
+    "${MAME_CORE}/3rdparty/zstd/lib/common/debug.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/common/entropy_common.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/common/error_private.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/common/fse_decompress.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/common/pool.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/common/threading.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/common/xxhash.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/common/zstd_common.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/fse_compress.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/hist.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/huf_compress.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/zstd_compress.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/zstd_compress_literals.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/zstd_compress_sequences.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/zstd_compress_superblock.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/zstd_double_fast.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/zstd_fast.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/zstd_lazy.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/zstd_ldm.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/zstd_opt.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/zstd_preSplit.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/compress/zstdmt_compress.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/decompress/huf_decompress.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/decompress/zstd_ddict.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/decompress/zstd_decompress.c"
+    "${MAME_CORE}/3rdparty/zstd/lib/decompress/zstd_decompress_block.c"
+)
+set(FLAC_SRCS
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/bitmath.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/bitreader.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/bitwriter.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/cpu.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/crc.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/fixed.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/float.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/format.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/lpc.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/lpc_intrin_neon.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/md5.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/memory.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/stream_decoder.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/stream_encoder.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/stream_encoder_framing.c"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/window.c"
+)
+set(LZMA_SRCS
+    "${MAME_CORE}/3rdparty/lzma/C/7zAlloc.c"
+    "${MAME_CORE}/3rdparty/lzma/C/7zArcIn.c"
+    "${MAME_CORE}/3rdparty/lzma/C/7zBuf.c"
+    "${MAME_CORE}/3rdparty/lzma/C/7zBuf2.c"
+    "${MAME_CORE}/3rdparty/lzma/C/7zCrc.c"
+    "${MAME_CORE}/3rdparty/lzma/C/7zCrcOpt.c"
+    "${MAME_CORE}/3rdparty/lzma/C/7zDec.c"
+    "${MAME_CORE}/3rdparty/lzma/C/7zFile.c"
+    "${MAME_CORE}/3rdparty/lzma/C/7zStream.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Aes.c"
+    "${MAME_CORE}/3rdparty/lzma/C/AesOpt.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Alloc.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Bcj2.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Bcj2Enc.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Bra.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Bra86.c"
+    "${MAME_CORE}/3rdparty/lzma/C/BraIA64.c"
+    "${MAME_CORE}/3rdparty/lzma/C/CpuArch.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Delta.c"
+    "${MAME_CORE}/3rdparty/lzma/C/DllSecur.c"
+    "${MAME_CORE}/3rdparty/lzma/C/LzFind.c"
+    "${MAME_CORE}/3rdparty/lzma/C/LzFindMt.c"
+    "${MAME_CORE}/3rdparty/lzma/C/LzFindOpt.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Lzma2Dec.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Lzma2DecMt.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Lzma2Enc.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Lzma86Dec.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Lzma86Enc.c"
+    "${MAME_CORE}/3rdparty/lzma/C/LzmaDec.c"
+    "${MAME_CORE}/3rdparty/lzma/C/LzmaEnc.c"
+    "${MAME_CORE}/3rdparty/lzma/C/LzmaLib.c"
+    "${MAME_CORE}/3rdparty/lzma/C/MtCoder.c"
+    "${MAME_CORE}/3rdparty/lzma/C/MtDec.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Ppmd7.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Ppmd7Dec.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Ppmd7Enc.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Sha256.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Sha256Opt.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Sort.c"
+    "${MAME_CORE}/3rdparty/lzma/C/SwapBytes.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Threads.c"
+    "${MAME_CORE}/3rdparty/lzma/C/Xz.c"
+    "${MAME_CORE}/3rdparty/lzma/C/XzCrc64.c"
+    "${MAME_CORE}/3rdparty/lzma/C/XzCrc64Opt.c"
+    "${MAME_CORE}/3rdparty/lzma/C/XzDec.c"
+    "${MAME_CORE}/3rdparty/lzma/C/XzEnc.c"
+    "${MAME_CORE}/3rdparty/lzma/C/XzIn.c"
+)
+
+set(YMFM_SRCS
+    "${MAME_CORE}/3rdparty/ymfm/src/ymfm_opm.cpp"
+)
+
+add_library(mame_3rdparty STATIC
+    ${EXPAT_SRCS}
+    ${ZLIB_SRCS}
+    ${ZSTD_SRCS}
+    ${FLAC_SRCS}
+    ${LZMA_SRCS}
+    ${YMFM_SRCS}
+    "${MAME_CORE}/3rdparty/utf8proc/utf8proc.c"
+    "${MAME_CORE}/3rdparty/pugixml/src/pugixml.cpp"
+)
+target_compile_definitions(mame_3rdparty PRIVATE ${MAME_COMMON_DEFS} NDEBUG)
+target_include_directories(mame_3rdparty PRIVATE
+    "${MAME_CORE}/3rdparty/flac/include"
+    "${MAME_CORE}/3rdparty/flac/src/libFLAC/include"
+    "${MAME_CORE}/3rdparty/zlib"
+    "${MAME_CORE}/3rdparty/expat/lib"
+    "${MAME_CORE}/3rdparty/utf8proc"
+    "${MAME_CORE}/3rdparty/pugixml/src"
+    "${MAME_CORE}/3rdparty/rapidjson/include"
+    "${MAME_CORE}/3rdparty/nanosvg/src"
+    "${MAME_CORE}/3rdparty/lzma/C"
+    "${MAME_CORE}/3rdparty/zstd/lib"
+    "${MAME_CORE}/3rdparty/zstd/lib/common"
+    "${MAME_CORE}/3rdparty/ymfm/src"
+    "${MAME_CORE}/3rdparty"
+)
+target_compile_options(mame_3rdparty PRIVATE -O3 -fomit-frame-pointer -g0 ${MAME_WARN_FLAGS})
+
+
+# 3. Utility + POSIX OSD layer (no SDL, no HTTP/asio)
+set(UTIL_SRCS
+    "${MAME_CORE}/src/lib/util/archiver.cpp"
+    "${MAME_CORE}/src/lib/util/avhuff.cpp"
+    "${MAME_CORE}/src/lib/util/aviio.cpp"
+    "${MAME_CORE}/src/lib/util/bitmap.cpp"
+    "${MAME_CORE}/src/lib/util/cdrom.cpp"
+    "${MAME_CORE}/src/lib/util/chd.cpp"
+    "${MAME_CORE}/src/lib/util/chdcodec.cpp"
+    "${MAME_CORE}/src/lib/util/corealloc.cpp"
+    "${MAME_CORE}/src/lib/util/corefile.cpp"
+    "${MAME_CORE}/src/lib/util/corestr.cpp"
+    "${MAME_CORE}/src/lib/util/coreutil.cpp"
+    "${MAME_CORE}/src/lib/util/delegate.cpp"
+    "${MAME_CORE}/src/lib/util/disasmintf.cpp"
+    "${MAME_CORE}/src/lib/util/dvdrom.cpp"
+    "${MAME_CORE}/src/lib/util/dynamicclass.cpp"
+    "${MAME_CORE}/src/lib/util/flac.cpp"
+    "${MAME_CORE}/src/lib/util/harddisk.cpp"
+    "${MAME_CORE}/src/lib/util/hash.cpp"
+    "${MAME_CORE}/src/lib/util/hashing.cpp"
+    "${MAME_CORE}/src/lib/util/huffman.cpp"
+    "${MAME_CORE}/src/lib/util/ioprocs.cpp"
+    "${MAME_CORE}/src/lib/util/ioprocsfilter.cpp"
+    "${MAME_CORE}/src/lib/util/ioprocsstream.cpp"
+    "${MAME_CORE}/src/lib/util/jedparse.cpp"
+    "${MAME_CORE}/src/lib/util/language.cpp"
+    "${MAME_CORE}/src/lib/util/md5.cpp"
+    "${MAME_CORE}/src/lib/util/mfpresolve.cpp"
+    "${MAME_CORE}/src/lib/util/msdib.cpp"
+    "${MAME_CORE}/src/lib/util/nanosvg.cpp"
+    "${MAME_CORE}/src/lib/util/openh264dec.cpp"
+    "${MAME_CORE}/src/lib/util/opresolv.cpp"
+    "${MAME_CORE}/src/lib/util/options.cpp"
+    "${MAME_CORE}/src/lib/util/palette.cpp"
+    "${MAME_CORE}/src/lib/util/path.cpp"
+    "${MAME_CORE}/src/lib/util/plaparse.cpp"
+    "${MAME_CORE}/src/lib/util/png.cpp"
+    "${MAME_CORE}/src/lib/util/simh_tape_file.cpp"
+    "${MAME_CORE}/src/lib/util/strformat.cpp"
+    "${MAME_CORE}/src/lib/util/timeconv.cpp"
+    "${MAME_CORE}/src/lib/util/un7z.cpp"
+    "${MAME_CORE}/src/lib/util/unicode.cpp"
+    "${MAME_CORE}/src/lib/util/unzip.cpp"
+    "${MAME_CORE}/src/lib/util/vbiparse.cpp"
+    "${MAME_CORE}/src/lib/util/vecstream.cpp"
+    "${MAME_CORE}/src/lib/util/wavwrite.cpp"
+    "${MAME_CORE}/src/lib/util/xmlfile.cpp"
+    "${MAME_CORE}/src/lib/util/zippath.cpp"
+    "${MAME_CORE}/src/osd/osdcore.cpp"
+    "${MAME_CORE}/src/osd/osdsync.cpp"
+    "${MAME_CORE}/src/osd/strconv.cpp"
+    "${MAME_CORE}/src/osd/watchdog.cpp"
+    "${MAME_CORE}/src/osd/interface/audio.cpp"
+    "${MAME_CORE}/src/osd/interface/inputseq.cpp"
+    "${MAME_CORE}/src/osd/interface/nethandler.cpp"
+    "${MAME_CORE}/src/osd/modules/osdmodule.cpp"
+    "${MAME_CORE}/src/osd/modules/file/posixdir.cpp"
+    "${MAME_CORE}/src/osd/modules/file/posixfile.cpp"
+    "${MAME_CORE}/src/osd/modules/file/posixptty.cpp"
+    "${MAME_CORE}/src/osd/modules/file/posixsocket.cpp"
+)
+add_library(mame_util STATIC ${UTIL_SRCS})
+target_compile_definitions(mame_util PRIVATE ${MAME_COMMON_DEFS})
+target_include_directories(mame_util PRIVATE ${MAME_COMMON_INCS})
+target_compile_options(mame_util PRIVATE -O3 -fomit-frame-pointer -g0 ${MAME_WARN_FLAGS})
+
+# 4. Core emulation framework (BSD-3-Clause)
+set(EMU_SRCS
+    "${MAME_CORE}/src/emu/addrmap.cpp"
+    "${MAME_CORE}/src/emu/attotime.cpp"
+    "${MAME_CORE}/src/emu/bookkeeping.cpp"
+    "${MAME_CORE}/src/emu/config.cpp"
+    "${MAME_CORE}/src/emu/crsshair.cpp"
+    "${MAME_CORE}/src/emu/debugger.cpp"
+    "${MAME_CORE}/src/emu/devcb.cpp"
+    "${MAME_CORE}/src/emu/devcpu.cpp"
+    "${MAME_CORE}/src/emu/devdelegate.cpp"
+    "${MAME_CORE}/src/emu/devfind.cpp"
+    "${MAME_CORE}/src/emu/device.cpp"
+    "${MAME_CORE}/src/emu/didisasm.cpp"
+    "${MAME_CORE}/src/emu/diexec.cpp"
+    "${MAME_CORE}/src/emu/digfx.cpp"
+    "${MAME_CORE}/src/emu/diimage.cpp"
+    "${MAME_CORE}/src/emu/dimemory.cpp"
+    "${MAME_CORE}/src/emu/dinetwork.cpp"
+    "${MAME_CORE}/src/emu/dinvram.cpp"
+    "${MAME_CORE}/src/emu/dipalette.cpp"
+    "${MAME_CORE}/src/emu/dipty.cpp"
+    "${MAME_CORE}/src/emu/dirtc.cpp"
+    "${MAME_CORE}/src/emu/diserial.cpp"
+    "${MAME_CORE}/src/emu/dislot.cpp"
+    "${MAME_CORE}/src/emu/disound.cpp"
+    "${MAME_CORE}/src/emu/distate.cpp"
+    "${MAME_CORE}/src/emu/divideo.cpp"
+    "${MAME_CORE}/src/emu/divo.cpp"
+    "${MAME_CORE}/src/emu/divtlb.cpp"
+    "${MAME_CORE}/src/emu/drawgfx.cpp"
+    "${MAME_CORE}/src/emu/drivenum.cpp"
+    "${MAME_CORE}/src/emu/driver.cpp"
+    "${MAME_CORE}/src/emu/emucore.cpp"
+    "${MAME_CORE}/src/emu/emumem.cpp"
+    "${MAME_CORE}/src/emu/emumem_aspace.cpp"
+    "${MAME_CORE}/src/emu/emumem_hedp.cpp"
+    "${MAME_CORE}/src/emu/emumem_hedr0.cpp"
+    "${MAME_CORE}/src/emu/emumem_hedr1.cpp"
+    "${MAME_CORE}/src/emu/emumem_hedr2.cpp"
+    "${MAME_CORE}/src/emu/emumem_hedr3.cpp"
+    "${MAME_CORE}/src/emu/emumem_hedw0.cpp"
+    "${MAME_CORE}/src/emu/emumem_hedw1.cpp"
+    "${MAME_CORE}/src/emu/emumem_hedw2.cpp"
+    "${MAME_CORE}/src/emu/emumem_hedw3.cpp"
+    "${MAME_CORE}/src/emu/emumem_hem.cpp"
+    "${MAME_CORE}/src/emu/emumem_hep.cpp"
+    "${MAME_CORE}/src/emu/emumem_het.cpp"
+    "${MAME_CORE}/src/emu/emumem_heu.cpp"
+    "${MAME_CORE}/src/emu/emumem_heun.cpp"
+    "${MAME_CORE}/src/emu/emumem_hws.cpp"
+    "${MAME_CORE}/src/emu/emumem_mud.cpp"
+    "${MAME_CORE}/src/emu/emumem_mview.cpp"
+    "${MAME_CORE}/src/emu/emuopts.cpp"
+    "${MAME_CORE}/src/emu/emupal.cpp"
+    "${MAME_CORE}/src/emu/fileio.cpp"
+    "${MAME_CORE}/src/emu/hashfile.cpp"
+    "${MAME_CORE}/src/emu/image.cpp"
+    "${MAME_CORE}/src/emu/input.cpp"
+    "${MAME_CORE}/src/emu/inputdev.cpp"
+    "${MAME_CORE}/src/emu/ioport.cpp"
+    "${MAME_CORE}/src/emu/machine.cpp"
+    "${MAME_CORE}/src/emu/main.cpp"
+    "${MAME_CORE}/src/emu/mconfig.cpp"
+    "${MAME_CORE}/src/emu/memarray.cpp"
+    "${MAME_CORE}/src/emu/natkeyboard.cpp"
+    "${MAME_CORE}/src/emu/network.cpp"
+    "${MAME_CORE}/src/emu/output.cpp"
+    "${MAME_CORE}/src/emu/parameters.cpp"
+    "${MAME_CORE}/src/emu/profiler.cpp"
+    "${MAME_CORE}/src/emu/recording.cpp"
+    "${MAME_CORE}/src/emu/render.cpp"
+    "${MAME_CORE}/src/emu/rendfont.cpp"
+    "${MAME_CORE}/src/emu/rendlay.cpp"
+    "${MAME_CORE}/src/emu/rendutil.cpp"
+    "${MAME_CORE}/src/emu/resampler.cpp"
+    "${MAME_CORE}/src/emu/romentry.cpp"
+    "${MAME_CORE}/src/emu/romload.cpp"
+    "${MAME_CORE}/src/emu/save.cpp"
+    "${MAME_CORE}/src/emu/schedule.cpp"
+    "${MAME_CORE}/src/emu/screen.cpp"
+    "${MAME_CORE}/src/emu/screen_svg.cpp"
+    "${MAME_CORE}/src/emu/softlist.cpp"
+    "${MAME_CORE}/src/emu/softlist_dev.cpp"
+    "${MAME_CORE}/src/emu/sound.cpp"
+    "${MAME_CORE}/src/emu/speaker.cpp"
+    "${MAME_CORE}/src/emu/tilemap.cpp"
+    "${MAME_CORE}/src/emu/uiinput.cpp"
+    "${MAME_CORE}/src/emu/validity.cpp"
+    "${MAME_CORE}/src/emu/vector.cpp"
+    "${MAME_CORE}/src/emu/video.cpp"
+    "${MAME_CORE}/src/emu/xtal.cpp"
+    "${MAME_CORE}/src/emu/debug/debugbuf.cpp"
+    "${MAME_CORE}/src/emu/debug/debugcmd.cpp"
+    "${MAME_CORE}/src/emu/debug/debugcon.cpp"
+    "${MAME_CORE}/src/emu/debug/debugcpu.cpp"
+    "${MAME_CORE}/src/emu/debug/debughlp.cpp"
+    "${MAME_CORE}/src/emu/debug/debugvw.cpp"
+    "${MAME_CORE}/src/emu/debug/dvbpoints.cpp"
+    "${MAME_CORE}/src/emu/debug/dvdisasm.cpp"
+    "${MAME_CORE}/src/emu/debug/dvepoints.cpp"
+    "${MAME_CORE}/src/emu/debug/dvmemory.cpp"
+    "${MAME_CORE}/src/emu/debug/dvrpoints.cpp"
+    "${MAME_CORE}/src/emu/debug/dvstate.cpp"
+    "${MAME_CORE}/src/emu/debug/dvtext.cpp"
+    "${MAME_CORE}/src/emu/debug/dvwpoints.cpp"
+    "${MAME_CORE}/src/emu/debug/express.cpp"
+    "${MAME_CORE}/src/emu/debug/points.cpp"
+    "${MAME_CORE}/src/emu/debug/textbuf.cpp"
+    "${MAME_CORE}/src/emu/drivers/empty.cpp"
+    "${MAME_CORE}/src/emu/video/generic.cpp"
+    "${MAME_CORE}/src/emu/video/resnet.cpp"
+    "${MAME_CORE}/src/emu/video/rgbutil.cpp"
+)
+add_library(mame_emu STATIC ${EMU_SRCS})
+target_compile_definitions(mame_emu PRIVATE ${MAME_COMMON_DEFS})
+target_include_directories(mame_emu PRIVATE ${MAME_COMMON_INCS})
+target_compile_options(mame_emu PRIVATE -O3 -mtune=cortex-a73 -fno-math-errno -fomit-frame-pointer -g0 ${MAME_WARN_FLAGS})
+
+# 5. X68000 driver, devices, and permissive floppy formats
+set(X68K_SRCS
+    "${MAME_CORE}/src/mame/sharp/x68k_hdc.cpp"
+    "${MAME_CORE}/src/mame/sharp/x68k_kbd.cpp"
+    "${MAME_CORE}/src/mame/sharp/x68k_mouse.cpp"
+    "${MAME_CORE}/src/lib/formats/fs_unformatted.cpp"
+    "${MAME_CORE}/src/lib/formats/fsmgr.cpp"
+    "${MAME_CORE}/src/lib/formats/d88_dsk.cpp"
+    "${MAME_CORE}/src/lib/formats/flopimg.cpp"
+    "${MAME_CORE}/src/lib/formats/flopimg_legacy.cpp"
+    "${MAME_CORE}/src/lib/formats/fsblk.cpp"
+    "${MAME_CORE}/src/lib/formats/fsblk_vec.cpp"
+    "${MAME_CORE}/src/lib/formats/fsmeta.cpp"
+    "${MAME_CORE}/src/lib/formats/imageutl.cpp"
+    "${MAME_CORE}/src/lib/formats/upd765_dsk.cpp"
+    "${MAME_CORE}/src/devices/cpu/m68000/m68000musashi.cpp"
+    "${MAME_CORE}/src/devices/cpu/m68000/m68kcommon.cpp"
+    "${MAME_CORE}/src/devices/cpu/m68000/m68kcpu.cpp"
+    "${MAME_CORE}/src/devices/cpu/m68000/m68kops.cpp"
+    "${MAME_CORE}/src/devices/sound/ymopm.cpp"
+    "${MAME_CORE}/src/devices/sound/okim6258.cpp"
+    "${MAME_CORE}/src/devices/sound/flt_vol.cpp"
+    "${MAME_CORE}/src/devices/sound/drivesound.cpp"
+    "${MAME_CORE}/src/devices/sound/samples.cpp"
+    "${MAME_CORE}/src/devices/sound/cdda.cpp"
+    "${MAME_CORE}/src/devices/imagedev/floppy.cpp"
+    "${MAME_CORE}/src/devices/imagedev/harddriv.cpp"
+    "${MAME_CORE}/src/devices/imagedev/cdromimg.cpp"
+    "${MAME_CORE}/src/devices/machine/hd63450.cpp"
+    "${MAME_CORE}/src/devices/machine/mc68901.cpp"
+    "${MAME_CORE}/src/devices/machine/z80scc.cpp"
+    "${MAME_CORE}/src/devices/machine/upd765.cpp"
+    "${MAME_CORE}/src/devices/machine/fdc_pll.cpp"
+    "${MAME_CORE}/src/devices/machine/rp5c15.cpp"
+    "${MAME_CORE}/src/devices/machine/i8255.cpp"
+    "${MAME_CORE}/src/devices/machine/nvram.cpp"
+    "${MAME_CORE}/src/devices/machine/ram.cpp"
+    "${MAME_CORE}/src/devices/machine/input_merger.cpp"
+    "${MAME_CORE}/src/devices/machine/mb87030.cpp"
+    "${MAME_CORE}/src/devices/machine/nscsi_bus.cpp"
+    "${MAME_CORE}/src/devices/machine/nscsi_hle.cpp"
+    "${MAME_CORE}/src/devices/machine/z80daisy.cpp"
+    "${MAME_CORE}/src/devices/machine/keyboard.cpp"
+    "${MAME_CORE}/src/devices/machine/steppers.cpp"
+    "${MAME_CORE}/src/devices/bus/x68k/x68kexp.cpp"
+    "${MAME_CORE}/src/devices/bus/x68k/x68k_scsiext.cpp"
+    "${MAME_CORE}/src/devices/bus/nscsi/hd.cpp"
+    "${MAME_CORE}/src/devices/bus/nscsi/cd.cpp"
+    "${MAME_CORE}/src/devices/bus/msx/ctrl/joystick.cpp"
+    "${MAME_CORE}/src/devices/bus/msx/ctrl/mouse.cpp"
+    "${MAME_CORE}/src/devices/bus/msx/ctrl/towns6b.cpp"
+    "${MAME_CORE}/src/devices/bus/msx/ctrl/townspad.cpp"
+)
+add_library(mame_x68k STATIC
+    ${X68K_SRCS}
+    "${MAME_CORE}/src/mame/sharp/x68k.cpp"
+    "${MAME_CORE}/src/mame/sharp/x68k_crtc.cpp"
+    "${MAME_CORE}/src/mame/sharp/x68k_v.cpp"
+    "${MAME_CORE}/src/lib/formats/xdf_dsk.cpp"
+    "${MAME_CORE}/src/lib/formats/dim_dsk.cpp"
+    "${MAME_CORE}/src/devices/bus/rs232/rs232.cpp"
+    "${MAME_CORE}/src/devices/bus/msx/ctrl/ctrl.cpp"
+)
+target_include_directories(mame_x68k PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}"
+    "${MAME_CORE}/src/mame/sharp"
+    "${MAME_CORE}/src/lib/formats"
+    "${MAME_CORE}/src/devices/bus/rs232"
+    "${MAME_CORE}/src/devices/bus/msx/ctrl"
+)
+target_compile_definitions(mame_x68k PRIVATE ${MAME_COMMON_DEFS})
+target_include_directories(mame_x68k PRIVATE ${MAME_COMMON_INCS})
+target_compile_options(mame_x68k PRIVATE -O3 -mtune=cortex-a73 -fno-math-errno -fomit-frame-pointer -g0 ${MAME_WARN_FLAGS})
+
+# 6. Android shared library (2-screen UI + GLES3 + AAudio + headless OSD)
+add_library(x68kreclean SHARED
+    AndroidCore.cpp
+    AndroidOsd.cpp
+    AndroidMameStubs.cpp
+    AndroidDraw.cpp
+    AndroidSound.cpp
+    GLRenderer.cpp
+    jni_bridge.cpp
+)
+target_compile_definitions(x68kreclean PRIVATE ${MAME_COMMON_DEFS})
+target_include_directories(x68kreclean PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}"
+    ${MAME_COMMON_INCS}
+)
+target_compile_options(x68kreclean PRIVATE -O3 -mtune=cortex-a73 -fno-math-errno -fomit-frame-pointer ${MAME_WARN_FLAGS})
+target_link_options(x68kreclean PRIVATE -Wl,--gc-sections -Wl,--exclude-libs,ALL)
+target_link_libraries(x68kreclean
+    -Wl,--start-group
+    mame_x68k
+    mame_emu
+    mame_util
+    mame_3rdparty
+    -Wl,--end-group
+    GLESv3
+    EGL
+    aaudio
+    android
+    log
+    dl
+)
+

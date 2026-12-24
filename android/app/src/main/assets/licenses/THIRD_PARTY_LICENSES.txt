@@ -1,0 +1,358 @@
+X68K | Re — Software License Agreement
+Copyright (c) 2026 Retro-reing <retro@nextwired.com>
+All rights reserved.
+
+===============================================================================
+ENGLISH
+===============================================================================
+
+1. Scope
+This license governs the original code, Android user interface, dual-screen
+architecture, OpenGL ES 3.0 shaders, AAudio DRC/DSP audio engine,
+Audio-Driven Pacing, JNI bridge, headless OSD implementation, state-save
+container format (X68KST01), artwork, icons, and documentation created by
+Retro-reing for "X68K | Re" (the "Original Work").
+
+Third-party open-source components incorporated into or used with X68K | Re
+(including the Sharp X68000 driver / core framework / MC68000 Musashi core /
+floppy formats [BSD-3-Clause], x68000.lay [CC0-1.0], ymfm [BSD-3-Clause],
+zlib [zlib License], Expat / utf8proc / pugixml / RapidJSON [MIT], NanoSVG
+[zlib License], LZMA SDK / 7-Zip C Sources [Public Domain], libFLAC [Xiph
+BSD-3-Clause], Zstandard / zstd [BSD-3-Clause], AndroidX [Apache 2.0], and
+the BIZ UDGothic font / converted CGROM overlay [SIL OFL 1.1]) remain subject
+to their respective original licenses as documented in the accompanying
+THIRD_PARTY_NOTICES file and assets/fonts/BIZUDGothic_OFL.txt. Nothing in this
+License restricts any rights granted to you under those third-party licenses
+with respect to those third-party components.
+
+This project is an unofficial derivative work and is not affiliated with or
+endorsed by the original authors of the upstream components.
+
+2. Personal & Non-Commercial Use (Free)
+Permission is granted to individuals to download, install, and use official
+builds of X68K | Re free of charge solely for personal, non-commercial use.
+- Official distribution is exclusively via direct download from the official
+  Retro-reing GitHub repository / Releases page.
+- Voluntary donations / sponsorships are welcomed but not required.
+
+3. Restrictions
+Without prior authorization or a Commercial Bundling License under Section 4,
+you may NOT:
+- Publish, redistribute, mirror, or host copies of X68K | Re binaries or
+  packages on third-party stores, websites, or archives.
+- Publish or redistribute modified versions or forks of the Original Work.
+- Pre-install, bundle, sell, or distribute X68K | Re with any commercial
+  product, hardware device, SD card image, paid service, or commercial package.
+- Remove or alter any copyright, attribution, or third-party license notices.
+
+4. Manufacturer & Seller Commercial Bundling License (Automatic, No Contract)
+Hardware manufacturers, device vendors, and commercial sellers may obtain a
+perpetual, non-exclusive, non-transferable license to pre-install and bundle
+official, unmodified builds of the eligible Retro-reing clean series title(s)
+("X68K | Re", "NP2 KAI | Re", and the Retro-reing PC-8801 title) on a specific
+hardware model / edition ("Covered Model") WITHOUT executing a separate written
+contract, by fulfilling ONE of the following options per Covered Model / edition:
+
+  [Single Title Option — 1 Title Only]
+  (a) Hardware Provision:
+      Provide two (2) retail units of the Covered Model (same specification as
+      sold to end users), shipped with all shipping fees, customs duties, and
+      import taxes prepaid by the sender, non-returnable, to the address
+      designated by Retro-reing; OR
+  (b) Fee Only:
+      Remit a one-time license fee of USD $1,000 per Covered Model / edition.
+
+  [Series Bundle Option — 2 Titles (e.g., X68000 + PC-98 / PC-88)]
+  (a) Hardware + Fee:
+      Provide two (2) retail units of the Covered Model (same terms as above)
+      PLUS a one-time license fee of USD $750; OR
+  (b) Fee Only:
+      Remit a one-time license fee of USD $1,800 per Covered Model / edition.
+
+  [Series Bundle Option — 3 Titles (PC-98 + PC-88 + X68000)]
+  (a) Hardware + Fee:
+      Provide two (2) retail units of the Covered Model (same terms as above)
+      PLUS a one-time license fee of USD $1,500; OR
+  (b) Fee Only:
+      Remit a one-time license fee of USD $2,500 per Covered Model / edition.
+
+Conditions for Section 4:
+- Fulfillment applies per distinct hardware model or edition.
+- Maximum two (2) retail units are required per Covered Model across the entire
+  Retro-reing series. If two (2) units of a Covered Model have already been
+  provided for another Retro-reing title, additional titles for that same
+  Covered Model may be licensed under the Fee Only option (or the difference
+  for the applicable Series Bundle).
+- Bundled builds must remain unmodified and retain all copyright, credit, and
+  THIRD_PARTY_NOTICES disclosures (including the in-app Licenses / Credits
+  dialog and OFL font notices).
+- No Sharp X68000 IPL ROM, CGROM, SCSI expansion ROM (e.g., scsiexrom), SRAM
+  dumps, or copyrighted game/disk images may be bundled or pre-loaded with the
+  software. (The same ROM non-bundling rule applies to NEC PC-9801/PC-9821 and
+  PC-8801 titles in a Series Bundle.)
+- Contact retro@nextwired.com to confirm shipping details or payment receipt
+  before commercial shipment. Proof of delivery or payment confirmation serves
+  as your perpetual bundling license for that Covered Model.
+
+5. Disclaimer of Warranty & Limitation of Liability
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL
+RETRO-REING BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+6. Contact
+Retro-reing
+Email: retro@nextwired.com
+
+===============================================================================
+日本語 (Japanese Summary / Terms)
+===============================================================================
+
+1. 適用範囲
+本ライセンスは、Retro-reing が「X68K | Re」のために独自に開発したコード、
+Android UI、2画面構成、OpenGL ES 3.0 シェーダー、AAudio DRC/DSP 音声出力、
+Audio-Driven Pacing、JNI ブリッジ、ヘッドレス OSD 実装、ステートセーブ
+コンテナ形式（X68KST01）、アイコン・画像およびドキュメント（以下
+「独自開発部分」）に適用されます。
+
+ベースソースおよびサードパーティ製コンポーネント（Sharp X68000 ドライバ・
+コア基盤・MC68000 Musashi コア・フロッピー形式 [BSD-3-Clause]、
+x68000.lay [CC0-1.0]、ymfm [BSD-3-Clause]、zlib [zlib License]、
+Expat / utf8proc / pugixml / RapidJSON [MIT]、NanoSVG [zlib License]、
+LZMA SDK / 7-Zip C Sources [Public Domain]、libFLAC [Xiph BSD-3-Clause]、
+Zstandard / zstd [BSD-3-Clause]、AndroidX [Apache 2.0]、
+BIZ UDGothic フォント／変換済 CGROM オーバーレイ [SIL OFL 1.1] 等）の
+著作権およびライセンスは、同梱の THIRD_PARTY_NOTICES および
+assets/fonts/BIZUDGothic_OFL.txt に記載された各元のライセンス条件がそのまま
+維持されます。本ライセンスは、これらサードパーティ製コンポーネントに関して
+元のライセンスが認める権利を制限しません。
+
+本プロジェクトは非公式の派生作品であり、上流コンポーネントの原著作者に
+よる公認・提携を受けたものではありません。
+
+2. 個人・非商用利用（無料）
+個人による非商用目的に限り、公式 GitHub リポジトリ／Releases からの
+直接ダウンロードを通じて、X68K | Re を無料で利用することができます。
+任意のご支援（ドネーション／スポンサーシップ）は歓迎しますが必須ではありません。
+
+3. 禁止事項
+事前許可または第4項の商用同梱ライセンスを取得せず、以下の行為を行うことは
+禁止されます。
+- 第三者ストア・サイト・アーカイブ等での再配布・ミラー配信
+- 独自開発部分の改変版・フォーク版の公開および再配布
+- 無断での商用製品・端末・SDカード・有料サービス等への同梱・プリインストール
+- 著作権表記・クレジット・サードパーティライセンス通知の削除または改変
+
+4. メーカー・販売者向け商用同梱ライセンス（契約書不要・自動付与）
+ハードウェアメーカーおよび販売者は、別途の契約書を締結することなく、
+対象となるモデル／エディションごとに以下のいずれかの条件を満たすことで、
+未改変の公式ビルドを該当モデルに永久同梱・プリインストールできる
+非独占的ライセンス（譲渡不可）を自動的に取得できます。
+
+  【単体モデル（1タイトルのみ同梱）】
+  (a) 実機提供オプション:
+      該当モデル／エディションの市販品と同等仕様の実機 2台を、
+      送料・関税・輸入諸税すべて送付元負担・返却不要にて
+      Retro-reing 指定先へ送付する。
+  または
+  (b) 送金オプション:
+      該当モデル／エディションごとに USD $1,000 を一括送金する。
+
+  【シリーズバンドル枠：2タイトル同梱（例: X68000 + PC-98 / PC-88）】
+  (a) 実機提供＋送金オプション:
+      実機 2台（上記同条件）の提供 ＋ USD $750 を一括送金する。
+  または
+  (b) 全額送金オプション:
+      該当モデル／エディションごとに USD $1,800 を一括送金する。
+
+  【シリーズバンドル枠：3タイトル同梱（PC-98 + PC-88 + X68000）】
+  (a) 実機提供＋送金オプション:
+      実機 2台（上記同条件）の提供 ＋ USD $1,500 を一括送金する。
+  または
+  (b) 全額送金オプション:
+      該当モデル／エディションごとに USD $2,500 を一括送金する。
+
+条件:
+- ライセンスはモデル／エディション単位で付与されます。
+- 同一モデルに対する実機提供は、Retro-reing シリーズ全体で上限 2台までと
+  します。別タイトルで既に実機 2台を提供済みのモデルに追加タイトルを同梱
+  する場合は、送金オプション（またはバンドル差額）にて付与されます。
+- 同梱ビルドは未改変とし、著作権表示・クレジット・THIRD_PARTY_NOTICES
+  （アプリ内のライセンス表示画面および OFL フォント通知を含む）を維持すること。
+- Sharp X68000 の IPL ROM、CGROM、SCSI 拡張 ROM（scsiexrom 等）、
+  SRAM ダンプおよび著作物であるゲーム／ディスクイメージを同梱・プリロード
+  しないこと（シリーズバンドルにおける PC-98 / PC-88 も同様とします）。
+- 商用出荷前に送付先または送金方法の確認のため retro@nextwired.com まで
+  ご連絡ください。受領または入金確認が永久同梱ライセンスの証明となります。
+
+5. 免責事項
+本ソフトウェアは「現状のまま」提供され、商品性・特定目的適合性・非侵害を
+含むいかなる明示または黙示の保証も行われません。Retro-reing は、本ソフトウェア
+の使用または使用不能から生じるいかなる損害についても責任を負いません。
+
+6. 連絡先
+Retro-reing
+Email: retro@nextwired.com
+
+
+===============================================================================
+X68K | Re (Clean Dedicated Fork) — THIRD_PARTY_NOTICES
+===============================================================================
+Copyright (c) 2026 Retro-reing <retro@nextwired.com>
+
+This build is constructed exclusively from permissive-licensed components
+(BSD-3-Clause, MIT, zlib, CC0-1.0, Xiph BSD, Public Domain, Apache 2.0, and
+SIL Open Font License 1.1).
+No GPL, LGPL, or non-commercial-only source code (e.g., FMGen, C68K, residfp,
+Nuked-SC55, mt32emu) is included or linked.
+
+For dual-licensed zstd sources, the BSD-3-Clause license option is elected.
+
+NOTE: X68000 IPL ROM, CGROM, font ROM, and disk images are NOT bundled.
+Users must supply their own lawfully obtained ROM and media images via SAF.
+
+-------------------------------------------------------------------------------
+1. Original Android Frontend, Shaders, Audio & Headless OSD
+-------------------------------------------------------------------------------
+Components:
+  - android/app/src/main/java/com/x68kre/clean/*
+  - android/app/src/main/cpp/{AndroidCore,AndroidOsd,AndroidMameStubs,
+      AndroidDraw,AndroidSound,GLRenderer,Shaders,VideoThreadPool,jni_bridge}.*
+Copyright (c) 2026 Retro-reing <retro@nextwired.com>
+Dual-screen UI, OpenGL ES 3.0 shaders, lock-free AAudio output with DRC / DC
+blocker, Audio-Driven Pacing, JNI bridge, state-save container (X68KST01),
+artwork/icons, and custom headless POSIX/Android OSD.
+
+-------------------------------------------------------------------------------
+2. Sharp X68000 Driver, Core Framework, Devices & Floppy Formats (BSD-3-Clause)
+-------------------------------------------------------------------------------
+Derived from upstream commit: b1fda75a00f4442c8033a2c747623abf14cd286b
+License: BSD-3-Clause
+Selected components compiled directly into libx68kreclean.so (no build-time
+patch scripts; modified directly for the clean X68000 dedicated fork):
+  - src/mame/sharp/x68k*.cpp (X68000 driver, CRTC, HDC, KBD, Mouse, Video;
+      x68ksupr/x68kxvi/x68030 variants removed)
+  - src/emu/* (core emulation framework; http.cpp/asio and audio_effects/*
+      excluded; JPEG decoding stubbed out in rendutil.cpp)
+  - src/osd/* (core interface & POSIX file modules; osdlib_unix.cpp/SDL excluded)
+  - src/lib/util/* (utility library; HTTP/WS/AES files excluded; CHD/CD-ROM
+      support retained)
+  - src/lib/formats/* (permissive X68000 floppy formats: dim_dsk, xdf_dsk
+      [.xdf/.hdm/.2hd/.dup/.img], d88_dsk [.d77/.d88/.88d/.1dd], upd765_dsk,
+      flopimg, flopimg_legacy, fs_unformatted, fsmgr, fsblk, fsblk_vec, fsmeta,
+      imageutl)
+      [EXCLUDED unused/GPL/LGPL formats: mfm_hd, rpk, rx50_dsk, ti99_dsk, vt_cas,
+      zx81_p, 86f_dsk, cqm_dsk, dfi_dsk, dsk_dsk, hxchfe_dsk, hxcmfm_dsk,
+      imd_dsk, ipf_dsk, mfi_dsk, td0_dsk, cassimg, aiffile, flacfile, wavfile,
+      wd177x_dsk, pc_dsk]
+  - src/devices/cpu/m68000/* (MC68000 Musashi core only: m68000musashi,
+      m68kcommon, m68kcpu, m68kops — MC68030/FPU/disassembler removed —
+      BSD-3-Clause)
+  - src/devices/sound/{ymopm,okim6258,flt_vol,drivesound,samples,cdda}.cpp
+  - src/devices/machine/{hd63450,mc68901,z80scc,upd765,fdc_pll,rp5c15,i8255,
+      nvram,ram,input_merger,mb87030,nscsi_bus,nscsi_hle,z80daisy,keyboard,
+      steppers}.cpp
+      [EXCLUDED: ym3802, dp8390, 6821pia, 6840ptm, ins8250, micomxe1a]
+  - src/devices/imagedev/{floppy,harddriv,cdromimg}.cpp
+      [EXCLUDED: midiin, midiout, bitbngr, printer]
+  - src/devices/bus/x68k/{x68kexp,x68k_scsiext}.cpp (MIDI/Neptune-X excluded),
+      bus/nscsi/{hd,cd}.cpp,
+      bus/msx/ctrl/{ctrl,joystick,mouse,towns6b,townspad}.cpp (sgadapt & unused
+      adapters excluded),
+      bus/rs232/rs232.cpp (trimmed to minimal interface)
+
+BSD-3-Clause Summary:
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are met:
+  1. Redistributions of source code must retain the copyright notice, this
+     list of conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the copyright notice, this
+     list of conditions and the following disclaimer in the documentation
+     and/or other materials provided with the distribution.
+  3. Neither the name of the copyright holder nor the names of its contributors
+     may be used to endorse or promote products derived from this software
+     without specific prior written permission.
+  (See individual source file headers for full author copyright notices.)
+
+Layout definition:
+  - src/mame/layout/x68000.lay -> gen/mame/x68000.lh
+  License: CC0-1.0 Universal (Public Domain Dedication)
+
+-------------------------------------------------------------------------------
+3. ymfm — Yamaha FM Sound Core (OPM / YM2151, BSD-3-Clause)
+-------------------------------------------------------------------------------
+Copyright (c) 2021 Aaron Giles
+License: BSD-3-Clause (3rdparty/ymfm/src/ymfm_opm.cpp)
+
+-------------------------------------------------------------------------------
+4. zlib (zlib License)
+-------------------------------------------------------------------------------
+Copyright (C) 1995-2024 Jean-loup Gailly and Mark Adler
+License: zlib License (3rdparty/zlib/)
+
+-------------------------------------------------------------------------------
+5. Expat XML Parser (MIT License)
+-------------------------------------------------------------------------------
+Copyright (c) 1997-2024 Expat maintainers
+License: MIT (3rdparty/expat/)
+
+-------------------------------------------------------------------------------
+6. utf8proc (MIT License)
+-------------------------------------------------------------------------------
+Copyright (c) 2014-2021 by Julia Computing Inc., Steven G. Johnson, et al.
+License: MIT (3rdparty/utf8proc/)
+
+-------------------------------------------------------------------------------
+7. pugixml (MIT License)
+-------------------------------------------------------------------------------
+Copyright (c) 2006-2024 Arseny Kapoulkine
+License: MIT (3rdparty/pugixml/)
+
+-------------------------------------------------------------------------------
+8. RapidJSON (MIT License)
+-------------------------------------------------------------------------------
+Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
+License: MIT (3rdparty/rapidjson/)
+
+-------------------------------------------------------------------------------
+9. NanoSVG (zlib License)
+-------------------------------------------------------------------------------
+Copyright (c) 2013-2014 Mikko Mononen
+License: zlib License (3rdparty/nanosvg/)
+
+-------------------------------------------------------------------------------
+10. LZMA SDK / 7-Zip C Sources (Public Domain)
+-------------------------------------------------------------------------------
+Author: Igor Pavlov
+License: Public Domain (3rdparty/lzma/C/)
+
+-------------------------------------------------------------------------------
+11. libFLAC (Xiph BSD-3-Clause License, Ogg disabled)
+-------------------------------------------------------------------------------
+Copyright (C) 2000-2009 Josh Coalson; Copyright (C) 2011-2024 Xiph.Org Foundation
+License: BSD-3-Clause (Xiph variant, 3rdparty/flac/src/libFLAC/)
+Compiled with FLAC__HAS_OGG=0 and OGG_FOUND=0 (no Ogg/CLI flac binary).
+
+-------------------------------------------------------------------------------
+12. Zstandard / zstd (BSD-3-Clause Elected)
+-------------------------------------------------------------------------------
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+Dual-licensed under BSD-3-Clause OR GPLv2.
+THIS PROJECT ELECTS THE BSD-3-Clause LICENSE OPTION (3rdparty/zstd/lib/).
+
+-------------------------------------------------------------------------------
+13. AndroidX Libraries (Apache License 2.0)
+-------------------------------------------------------------------------------
+Copyright (c) The Android Open Source Project
+License: Apache License 2.0
+
+-------------------------------------------------------------------------------
+14. BIZ UDGothic Font (SIL Open Font License 1.1)
+-------------------------------------------------------------------------------
+Copyright (c) 2021, Morisawa Inc. (BIZ UDGothic)
+License: SIL Open Font License 1.1 (assets/fonts/BIZUDGothic_OFL.txt)
+Bitmap glyphs pre-rendered into assets/fonts/x68k_bizud_cgrom.zbin for optional
+live CGROM system font overlay. Original X68000 box-drawing glyphs (JIS Ku 8)
+and unmapped areas remain sourced from the user's own CGROM.
