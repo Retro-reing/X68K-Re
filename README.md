@@ -1,5 +1,7 @@
 # X68K | Re
 
+> 📖 **[日本語マニュアル](docs/manual_ja.md)** | **[English Manual](docs/manual_en.md)** | **[中文说明](docs/manual_zh.md)**
+
 Android 向けの **2画面対応 Sharp X68000 エミュレータ**（クリーン構成・100% パーミッシブライセンス専用フォーク）です。  
 Retroid Pocket Duo Lite などの Android 2画面携帯ゲーム機での快適なプレイを主眼に設計されています。
 
