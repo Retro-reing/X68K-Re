@@ -9,6 +9,10 @@ Retroid Pocket Duo Lite などの Android 2画面携帯ゲーム機での快適�
 **Version**: 1.0.0  
 **Package**: `com.x68kre.clean` (`arm64-v8a` / C++20 / `minSdk 28` / `targetSdk 36`)
 
+If you enjoy the **| Re** series, consider supporting ongoing development on Ko-fi!  
+「| Re」シリーズを気に入っていただけましたら、Ko-fi からの応援がとても励みになります。
+
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Retro--reing-ff5c9a?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/retro_reing)
 ---
 
 ## 主な特徴 (Features)
