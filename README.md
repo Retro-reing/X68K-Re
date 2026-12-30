@@ -7,7 +7,8 @@ Retroid Pocket Duo Lite などの Android 2画面携帯ゲーム機での快適�
 
 **Developer**: Retro-reing (`retro@nextwired.com`)  
 **Version**: 1.0.0  
-**Package**: `com.x68kre.clean` (`arm64-v8a` / C++20 / `minSdk 28` / `targetSdk 36`)
+**Package**: `com.x68kre.clean` (`arm64-v8a` / C++20 / `minSdk 28` / `targetSdk 36`)  
+**姉妹プロジェクト (Retro-reing Clean Series)**: [**NP2 KAI | Re** (PC-9801 / PC-9821)](https://github.com/Retro-reing/NP2-KAI-Re) | [**QUASI88 | Re** (NEC PC-8801)](https://github.com/Retro-reing/QUASI88-Re)
 
 If you enjoy the **| Re** series, consider supporting ongoing development on Ko-fi!  
 「| Re」シリーズを気に入っていただけましたら、Ko-fi からの応援がとても励みになります。
@@ -79,6 +80,13 @@ gradle -p android assembleRelease
 **X68K | Re** is a clean, permissive-licensed, dual-screen Sharp X68000 emulator for Android handhelds (`arm64-v8a`, C++20, `minSdk 28`). It features 10–33 MHz live CPU clock switching, 1–12 MB RAM, OpenGL ES 3.0 shaders (10 filters), low-latency AAudio output with DRC / Warm Sound / Mono speaker DSP, Cyber Stick (with 2-press stick swap), dedicated Pad Mouse mode, live BIZ UDGothic CGROM font overlay (SIL OFL 1.1), FDD/SASI/SCSI HDD support, and version-resilient per-ROM savestates (`X68KST01`).
 
 No copyrighted ROMs or disk images are bundled.
+
+---
+
+## 関連プロジェクト (Related Projects)
+
+- [**NP2 KAI | Re**](https://github.com/Retro-reing/NP2-KAI-Re) — Android 向け 2画面対応 NEC PC-9801 / PC-9821 エミュレータ
+- [**QUASI88 | Re**](https://github.com/Retro-reing/QUASI88-Re) — Android 向け 2画面対応 NEC PC-8801 エミュレータ（100% パーミッシブライセンス構成）
 
 ---
 
